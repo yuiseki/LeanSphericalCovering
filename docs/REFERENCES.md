@@ -9,7 +9,7 @@
 
 - [Palomar Policy](https://github.com/PalomarRegistry/PalomarPolicy), snapshot `4edd8c6c26840049501177ee876baa45d4cb998b`.
 - [PalomarSubmission toolchains](https://github.com/PalomarRegistry/PalomarSubmission), snapshot `351a8fde2398f75215fc3e4ada37061d0ef4f151`.
-- [Comparator](https://github.com/leanprover/comparator), snapshot `865edc14486c3388e9225daa971da8e157488c3e`.
+- [Lean 4.35.0](https://github.com/leanprover/lean4/releases/tag/v4.35.0), which provides the bundled Lake Comparator used locally. The local installation reported Lake `5.0.0-src+eb6cafb`; Palomar's actual verifier binaries and digests are recorded separately in a Palomar mechanical report and have not yet been observed for this project.
 - [LeanTammesProblem](https://github.com/yuiseki/LeanTammesProblem), snapshot `1dd8f49c74d82f730a890fc04d494f73797b311b`, used as a structural reference.
 - [Leaps in Bounds certificates README](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/README.md).
 

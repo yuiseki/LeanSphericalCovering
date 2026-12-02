@@ -29,12 +29,16 @@ lake exe cache get
 lake build
 python3 scripts/check_proof_hygiene.py
 python3 -m unittest discover -s tests -v
+python3 scripts/run_comparator.py
+python3 scripts/run_comparator.py --paranoid
 ```
 
 `Challenge.lean` deliberately contains seven `sorry` declarations as benchmark holes. They are excluded from the proof library; `Solution.lean` contains the actual proof wrappers.
 
+Comparator is provided by Lake in the pinned Lean toolchain (Lean 4.35.0); this project has no separate Comparator or NanoDa package dependency. The regular command checks the Challenge/Solution correspondence and permitted axioms. The paranoid command also requests every external checker bundled with Lean: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`. On 2026-12-02, both commands were attempted locally but stopped before checking because this container denies bubblewrap's UID map (`setting up uid map: Permission denied`). The GitHub Actions workflow runs both commands on an independent Ubuntu runner. A local failure is not reported as a Comparator verdict.
+
 ## Verification and publication status
 
-Lean 4 is pinned in `lean-toolchain`; Mathlib and its transitive dependencies are pinned by `lake-manifest.json`. This repository has not received independent human review or third-party attestation. Palomar submission and Leaps in Bounds certificate drafts are preparation artifacts only; nothing has been submitted.
+Lean 4 is pinned in `lean-toolchain`; Mathlib and its transitive dependencies are pinned by `lake-manifest.json`. The local Lake version observed during verification was `5.0.0-src+eb6cafb` (Lean commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`). Palomar's verifier does not use a separately released Comparator version: it installs the submitted Lean toolchain and uses its bundled `lake comparator` and NanoDa, recording the Lean commit and executable digests in its verification report. The intended submitted toolchain is Lean 4.35.0; no Palomar run has yet confirmed the resolved binaries for this repository. This repository has not received independent human review or third-party attestation. Palomar submission and Leaps in Bounds certificate drafts are preparation artifacts only; nothing has been submitted.
 
 The destination project uses Apache-2.0 as explicitly selected for this port. The source repository did not provide a repository-level license file; see `docs/PROVENANCE.md`. AI assistance contributed to the port and documentation under author direction.

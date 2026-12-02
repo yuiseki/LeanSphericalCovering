@@ -12,9 +12,17 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
+      - name: Install bubblewrap for Lake's Linux sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
       - name: Proof hygiene and module-system checks
         run: python3 scripts/check_proof_hygiene.py
       - name: Checker regression tests
         run: python3 -m unittest discover -s tests -v
       - name: Build library, Challenge, Solution and axiom audit
         run: lake build
+      - name: Compare Challenge and Solution with bundled Lake Comparator
+        run: python3 scripts/run_comparator.py
+      - name: Replay proofs with paranoid kernel checks
+        run: python3 scripts/run_comparator.py --paranoid
