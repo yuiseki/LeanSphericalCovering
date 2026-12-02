@@ -4,12 +4,11 @@ bound: lower
 value: '31.24'
 kind: lean
 lean:
-  url: https://github.com/yuiseki/LeanSphericalCovering/blob/TO_BE_PUBLISHED/Challenge.lean
+  url: https://github.com/yuiseki/LeanSphericalCovering/blob/aec74bf00e987d02801805230dad2c31fe10eb5d/Challenge.lean
   theorem: LeanSphericalCovering.covering17_lower
 submitted_by: yuiseki
 # Set date to the actual UTC submission date; no submission has occurred.
 notes: >-
   Draft proof statement for the 31.24 degree lower bound, represented by the exact
-  radical threshold 3124/100 degrees in Challenge.lean. Replace the placeholder URL
-  with the immutable public commit before submission. The proof has not been independently
+  radical threshold 3124/100 degrees in Challenge.lean. The immutable URL points to the proof commit whose GitHub Actions checks passed. The proof has not been independently
   attested or verified by Leaps in Bounds.

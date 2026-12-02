@@ -46,7 +46,7 @@ automation:
       framework: "Codex"
       tool_setup: "Repository author directed the port and verification setup; theorem proofs are checked by the Lean kernel."
       prompting_notes: "n/a"
-  notes: "Challenge.lean has seven intentional sorry holes for Comparator; Solution.lean contains the proofs."
+  notes: "Challenge.lean has seven intentional sorry holes for Comparator; Solution.lean contains the proofs. GitHub Actions run https://github.com/yuiseki/LeanSphericalCovering/actions/runs/46827703315 passed regular and paranoid Lake Comparator checks for proof commit aec74bf00e987d02801805230dad2c31fe10eb5d. This is project CI evidence, not Palomar registration or independent review."
 fidelity:
   divergences: "No mathematical statement changes intended; visibility and import changes support Lean modules."
 review:
