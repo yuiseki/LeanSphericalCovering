@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeanSphericalCovering.covering9_lower",
+    "LeanSphericalCovering.covering11_lower",
+    "LeanSphericalCovering.covering13_lower",
+    "LeanSphericalCovering.covering15_lower",
+    "LeanSphericalCovering.covering16_lower",
+    "LeanSphericalCovering.covering17_lower",
+    "LeanSphericalCovering.covering18_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

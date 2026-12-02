@@ -1,0 +1,20 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Proof hygiene and module-system checks
+        run: python3 scripts/check_proof_hygiene.py
+      - name: Checker regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build library, Challenge, Solution and axiom audit
+        run: lake build

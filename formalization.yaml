@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Certified lower bounds for spherical coverings"
+  description: >-
+    Seven unconditional lower bounds for covering the unit sphere in R^3, proved in Lean 4.
+    The project ports the geometric and certificate-checking proofs from LeanGeodesy and
+    presents the conclusions with definitions unfolded to Mathlib's Euclidean space and angle APIs.
+  authors:
+    - name: "yuiseki"
+      github: "yuiseki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "yuiseki"
+      github: "yuiseki"
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C17"]
+sources:
+  - title: "Certified lower bounds for spherical coverings via integer vertex degrees and affine area-angle inequalities"
+    type: original-proof
+    relationship: other
+    note: "Proofs and exact envelope certificates ported from LeanGeodesy commit b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b. No literature-priority claim is made here."
+  - title: "Lagerungen auf der Kugel"
+    authors: ["L. Fejes Tóth"]
+    type: article
+    location: "Acta Mathematica Academiae Scientiarum Hungaricae 4 (1943)"
+    relationship: background
+    note: "Classical general lower bound; bibliographic details should be checked before publication."
+related_formalizations:
+  - id: "https://github.com/yuiseki/LeanGeodesy/tree/b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b"
+    relationship: adapts
+    note: "Standalone module-system port; no LeanGeodesy package dependency."
+status:
+  scope: >-
+    Unconditional lower bounds 43.97, 39.25, 35.86, 33.31, 32.23, 31.24, and 30.33 degrees
+    for spherical-covering-9, -11, -13, -15, -16, -17, and -18, respectively. These are lower
+    bounds, not exact optima.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Repository author directed the port and verification setup; theorem proofs are checked by the Lean kernel."
+      prompting_notes: "n/a"
+  notes: "Challenge.lean has seven intentional sorry holes for Comparator; Solution.lean contains the proofs."
+fidelity:
+  divergences: "No mathematical statement changes intended; visibility and import changes support Lean modules."
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No independent human review, Palomar review, or third-party attestation has been received."
+alignment:
+  namespace: "LeanSphericalCovering"
+  statements:
+    - {source: "spherical-covering-9 lower bound 43.97 degrees", lean: "LeanSphericalCovering.covering9_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-11 lower bound 39.25 degrees", lean: "LeanSphericalCovering.covering11_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-13 lower bound 35.86 degrees", lean: "LeanSphericalCovering.covering13_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-15 lower bound 33.31 degrees", lean: "LeanSphericalCovering.covering15_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-16 lower bound 32.23 degrees", lean: "LeanSphericalCovering.covering16_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-17 lower bound 31.24 degrees", lean: "LeanSphericalCovering.covering17_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-18 lower bound 30.33 degrees", lean: "LeanSphericalCovering.covering18_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+acknowledgements: "Mathlib; LeanGeodesy; Leaps in Bounds for the formal statement format."

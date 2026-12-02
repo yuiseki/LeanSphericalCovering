@@ -1,0 +1,32 @@
+name = "lean-spherical-covering"
+version = "0.1.0"
+defaultTargets = ["LeanSphericalCovering", "Challenge", "Solution", "LeanSphericalCoveringAudit", "ExternalStatementMatch"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "LeanGeodesy"
+globs = ["LeanGeodesy"]
+
+[[lean_lib]]
+name = "LeanSphericalCovering"
+roots = ["LeanSphericalCovering"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "LeanSphericalCoveringAudit"
+roots = ["LeanSphericalCovering.Axioms"]
+
+[[lean_lib]]
+name = "ExternalStatementMatch"
+roots = ["ExternalStatementMatch"]
