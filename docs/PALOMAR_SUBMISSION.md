@@ -8,6 +8,10 @@ Policy snapshot reviewed: PalomarPolicy `4edd8c6c26840049501177ee876baa45d4cb998
 
 Local hygiene checks and Lean builds are not Comparator/NanoDa verification. No independent Comparator or NanoDa result is claimed here. After a public immutable commit exists, update `formalization.yaml` and the certificate drafts with its URL and exact commit, then run the official submission workflow.
 
+## Local reproduction (2026-12-02)
+
+A fresh local clone of commit `78dc25ac9f9585e45bf3160691c90416e93700a5` fetched the pinned Mathlib revision, decompressed the available cache, and completed `lake build` successfully (2,950 jobs). The Challenge emitted only the seven intentional benchmark-hole warnings. The source checkout also passed the proof-hygiene script and three regression tests.
+
 ## Local Comparator attempt (2026-12-02)
 
 The built-in `lake comparator` was run with the current configuration. It could not start: this environment denied the bwrap UID map (`setting up uid map: Permission denied`). A first run with the legacy `enable_nanoda` flag also reported that `nanoda_bin` is absent. The unsafe `--inadvisably-no-sandbox` mode was not used. Consequently there is no Comparator or NanoDa verdict.
