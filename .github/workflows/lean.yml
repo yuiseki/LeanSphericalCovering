@@ -22,6 +22,10 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Build library, Challenge, Solution and axiom audit
         run: lake build
+      - name: Run public theorem axiom audit
+        run: lake build LeanSphericalCoveringAudit
+      - name: Run certificate regression and negative tests
+        run: lake env lean LeanGeodesy/Spherical/CoveringCert9Repro.lean
       - name: Compare Challenge and Solution with bundled Lake Comparator
         run: python3 scripts/run_comparator.py
       - name: Replay proofs with paranoid kernel checks

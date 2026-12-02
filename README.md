@@ -27,6 +27,8 @@ The Python script in `scripts/research/` is an untrusted certificate generator. 
 ```sh
 lake exe cache get
 lake build
+lake build LeanSphericalCoveringAudit
+lake env lean LeanGeodesy/Spherical/CoveringCert9Repro.lean
 python3 scripts/check_proof_hygiene.py
 python3 -m unittest discover -s tests -v
 python3 scripts/run_comparator.py
