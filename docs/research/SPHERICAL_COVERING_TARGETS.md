@@ -6,6 +6,24 @@ Sources reviewed: the live [open target feed](https://leapsinbounds.org/data/ope
 
 The live feed has 19 open spherical-covering IDs: 9, 11, 13, and 15–30. The other ten IDs from 2–30 are absent from open_targets.json, whose documented scope is constants not yet known exactly. This records the site's classification; it does not mean LeanGeodesy has proved their exact values. For every row here, the current lower-bound evidence is literature and an upper witness certificate is verified. The lower decimals are display approximations, not exact values. Upper values below are read from the verified certificate filenames.
 
+## M1 progress (2026-12-06): first Stage 0 certificates
+
+In `LeanGeodesy/Spherical/CoveringCertBatch19and25.lean`, the four
+envelope certificates for the two affine estimates at N = 19 and N = 25
+were generated from the approved parameters and checked by Lean using
+`by decide`. The module compiles under the pinned Lean/Mathlib environment.
+It also proves the N = 19 secant consequence
+`arccos (186127 / 213873) ≤ r` from the two affine bounds and the existing
+integer-degree theorem.
+
+Stage 0 is **not complete**: the conversion of this arccos bound to the
+approved 29.51° target is still open. The existing sixth-order Taylor
+comparison does not close the very small margin. No target has been lowered,
+no further N has been started, and the certificates alone do not establish
+the approved lower bound. The LeanGeodesy foundations currently used by this
+module are the copy under LeanSphericalCovering; the separate LeanGeodesy
+checkout does not currently contain the referenced batch modules.
+
 ## Current bounds
 
 | n | Lower (°; display) | Lower evidence | Upper (°; verified certificate) | Open target? | LeanGeodesy state |
