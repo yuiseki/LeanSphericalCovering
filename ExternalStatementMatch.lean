@@ -57,4 +57,29 @@ theorem covering17_lower_matches_external :
 theorem covering18_lower_matches_external :
     unfoldedBound 18 [(3033, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 18 [(3033, 1)] 100 := Iff.rfl
 
+theorem covering19_lower_matches_external :
+    unfoldedBound 19 [(2951, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 19 [(2951, 1)] 100 := Iff.rfl
+theorem covering20_lower_matches_external :
+    unfoldedBound 20 [(2874, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 20 [(2874, 1)] 100 := Iff.rfl
+theorem covering21_lower_matches_external :
+    unfoldedBound 21 [(2803, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 21 [(2803, 1)] 100 := Iff.rfl
+theorem covering22_lower_matches_external :
+    unfoldedBound 22 [(2737, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 22 [(2737, 1)] 100 := Iff.rfl
+theorem covering23_lower_matches_external :
+    unfoldedBound 23 [(2675, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 23 [(2675, 1)] 100 := Iff.rfl
+theorem covering24_lower_matches_external :
+    unfoldedBound 24 [(2617, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 24 [(2617, 1)] 100 := Iff.rfl
+theorem covering25_lower_matches_external :
+    unfoldedBound 25 [(2563, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 25 [(2563, 1)] 100 := Iff.rfl
+theorem covering26_lower_matches_external :
+    unfoldedBound 26 [(2511, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 26 [(2511, 1)] 100 := Iff.rfl
+theorem covering27_lower_matches_external :
+    unfoldedBound 27 [(2463, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 27 [(2463, 1)] 100 := Iff.rfl
+theorem covering28_lower_matches_external :
+    unfoldedBound 28 [(2417, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 28 [(2417, 1)] 100 := Iff.rfl
+theorem covering29_lower_matches_external :
+    unfoldedBound 29 [(2374, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 29 [(2374, 1)] 100 := Iff.rfl
+theorem covering30_lower_matches_external :
+    unfoldedBound 30 [(2333, 1)] ↔ LeapsInBounds.SphericalCovering.RadicalLowerBound 30 [(2333, 1)] 100 := Iff.rfl
+
 end LeanSphericalCovering

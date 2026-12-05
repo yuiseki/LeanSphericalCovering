@@ -362,3 +362,18 @@ Baseline: `a121f77361939cc5451ca0bbc969cdd41ef52c5a` (branch `agy`).
 - **Verification**:
   - Full `lake build`: exit 0, `3920` jobs, 0 errors, 0 warnings; all new public theorems guarded in `LeanGeodesy/Axioms.lean` with `[propext, Classical.choice, Quot.sound]` only.
   - 4-repository `scripts/joint_check.sh` on the final codebase: exit 0, `9380` jobs, `Joint` and `JointWorld` built cleanly.
+
+
+## Increment: `N = 19` to `30` integer-degree lower bounds (`leaps-spherical-covering-19-30-M1`, 2026-12-06)
+
+- Completed all 12 lower bounds (`N = 19..30`) via `covering_lower_arccos_of_two_affine_bounds` (`k = 5`), 24 kernel-checked `EnvelopeCertificate`s (`checkEnvelope ... = true := by decide`), and `arccos_gt_deg_of_taylor`:
+  - `LeanGeodesy/Spherical/CoveringCertBatch19and25.lean` (`N = 19`: `29.51°`, `N = 25`: `25.63°`)
+  - `LeanGeodesy/Spherical/CoveringCertBatch20to24.lean` (`N = 20`: `28.74°`, `N = 21`: `28.03°`, `N = 22`: `27.37°`, `N = 23`: `26.75°`, `N = 24`: `26.17°`)
+  - `LeanGeodesy/Spherical/CoveringCertBatch26to30.lean` (`N = 26`: `25.11°`, `N = 27`: `24.63°`, `N = 28`: `24.17°`, `N = 29`: `23.74°`, `N = 30`: `23.33°`)
+- Exposed all 12 theorems in `Challenge.lean`, `Solution.lean`, `ExternalStatementMatch.lean` (matched to `LeapsInBounds.SphericalCovering.RadicalLowerBound` by `Iff.rfl`), and `comparator.json` (19 theorems total).
+- Literature check (2026-12-06): Tarnai–Gáspár (1991) and Hardin–Sloane–Smith tables provide upper-bound configurations; no proved lower bound above L. Fejes Tóth (1943) for `N = 19..30` was found in the sources searched (fact; absence of evidence is not proof of absence).
+- Verification:
+  - `lake build LeanSphericalCovering Challenge Solution ExternalStatementMatch`: exit 0 (`2951` jobs).
+  - `python3 scripts/check_proof_hygiene.py`: `checked 48 Lean files; 19 Challenge holes; no proof escapes`.
+  - `#print axioms` on `covering19_lower`..`covering30_lower`: `[propext, Classical.choice, Quot.sound]` only.
+  - Note: local `bwrap` inside `systemd-run --user --scope` returns `setting up uid map: Permission denied`; Comparator runs in GitHub Actions CI on push.

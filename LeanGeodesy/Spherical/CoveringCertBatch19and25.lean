@@ -86,4 +86,80 @@ theorem covering_nineteen_lower_arccos {p : Fin 19 → UnitSphere} {r : ℝ}
   simpa [show (1 - (13873 / 200000 : ℝ)) /
       (1 + 13873 / 200000) = 186127 / 213873 by norm_num] using h
 
+theorem arccos_nineteen_gt_29_51_deg :
+    (2951 / 100 : ℝ) < (180 / Real.pi) * Real.arccos (186127 / 213873) :=
+  arccos_gt_deg_of_taylor (θHi := 515047 / 1000000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem leaps_sphericalCovering_lower_nineteen_29_51 :
+    ∀ b : ℝ, ∀ x : Fin 19 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      (2951 / 100 : ℝ) ≤ b :=
+  leaps_sphericalCovering_lower_of_arccos
+    covering_nineteen_lower_arccos
+    arccos_nineteen_gt_29_51_deg
+
+theorem leaps_sphericalCovering_radicalLower_nineteen_29_51 :
+    ∀ b : ℝ, ∀ x : Fin 19 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      ((([(2951, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (100 : ℕ)) ≤ b :=
+  leaps_sphericalCovering_radicalLower_of_arccos
+    covering_nineteen_lower_arccos
+    (by simpa using arccos_nineteen_gt_29_51_deg)
+
+theorem covering_twentyfive_lower_arccos {p : Fin 25 → UnitSphere} {r : ℝ}
+    (hcov : IsCovering p r) : Real.arccos (948257 / 1051743) ≤ r := by
+  have hb1 := inscribedTriangle_affine_bound_of_cert cert25_L1 cert25_L1_ok
+  have hb2 := inscribedTriangle_affine_bound_of_cert cert25_L2 cert25_L2_ok
+  dsimp [cert25_L1] at hb1
+  dsimp [cert25_L2] at hb2
+  have hpi_lo : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
+  have hpi_hi : Real.pi < (3.141593 : ℝ) := Real.pi_lt_d6
+  have h := covering_lower_arccos_of_two_affine_bounds (N := 25) (k := 5)
+    (qMax := 51743 / 1000000)
+    (a₁ := 1107 / 5000) (b₁ := 1 / 20)
+    (a₂ := 1739 / 5000) (b₂ := -3 / 50)
+    (by decide) (by norm_num) (by norm_num)
+    (by simpa using hb1) (by simpa using hb2)
+    (by norm_num; linarith) (by norm_num; linarith) (by norm_num; linarith) hcov
+  simpa [show (1 - (51743 / 1000000 : ℝ)) /
+      (1 + 51743 / 1000000) = 948257 / 1051743 by norm_num] using h
+
+theorem arccos_twentyfive_gt_25_63_deg :
+    (2563 / 100 : ℝ) < (180 / Real.pi) * Real.arccos (948257 / 1051743) :=
+  arccos_gt_deg_of_taylor (θHi := 13979 / 31250)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem leaps_sphericalCovering_lower_twentyfive_25_63 :
+    ∀ b : ℝ, ∀ x : Fin 25 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      (2563 / 100 : ℝ) ≤ b :=
+  leaps_sphericalCovering_lower_of_arccos
+    covering_twentyfive_lower_arccos
+    arccos_twentyfive_gt_25_63_deg
+
+theorem leaps_sphericalCovering_radicalLower_twentyfive_25_63 :
+    ∀ b : ℝ, ∀ x : Fin 25 → EuclideanSpace ℝ (Fin 3),
+      ((∀ i, ‖x i‖ = 1) ∧
+        ∀ y : EuclideanSpace ℝ (Fin 3),
+          ‖y‖ = 1 →
+            ∃ i, InnerProductGeometry.angle (x i) y ≤
+              b * Real.pi / 180) →
+      ((([(2563, 1)] : List (ℤ × ℕ)).map fun t => (t.1 : ℝ) * Real.sqrt t.2).sum / (100 : ℕ)) ≤ b :=
+  leaps_sphericalCovering_radicalLower_of_arccos
+    covering_twentyfive_lower_arccos
+    (by simpa using arccos_twentyfive_gt_25_63_deg)
+
 end Geodesy.Spherical

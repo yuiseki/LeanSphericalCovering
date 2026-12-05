@@ -6,6 +6,9 @@ public import LeanGeodesy.Spherical.CoveringCert9Repro
 public import LeanGeodesy.Spherical.CoveringCert9Sharp
 public import LeanGeodesy.Spherical.CoveringCert11
 public import LeanGeodesy.Spherical.CoveringCertBatch13to18
+public import LeanGeodesy.Spherical.CoveringCertBatch19and25
+public import LeanGeodesy.Spherical.CoveringCertBatch20to24
+public import LeanGeodesy.Spherical.CoveringCertBatch26to30
 public import LeanGeodesy.Spherical.LeapsInBounds
 
 @[expose] public section
