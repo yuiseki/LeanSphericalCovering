@@ -98,3 +98,99 @@ public import ExternalStatementMatch
 /-- info: 'LeanSphericalCovering.covering18_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanSphericalCovering.covering18_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering19_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering19_lower
+
+/-- info: 'LeanSphericalCovering.covering20_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering20_lower
+
+/-- info: 'LeanSphericalCovering.covering21_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering21_lower
+
+/-- info: 'LeanSphericalCovering.covering22_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering22_lower
+
+/-- info: 'LeanSphericalCovering.covering23_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering23_lower
+
+/-- info: 'LeanSphericalCovering.covering24_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering24_lower
+
+/-- info: 'LeanSphericalCovering.covering25_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering25_lower
+
+/-- info: 'LeanSphericalCovering.covering26_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering26_lower
+
+/-- info: 'LeanSphericalCovering.covering27_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering27_lower
+
+/-- info: 'LeanSphericalCovering.covering28_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering28_lower
+
+/-- info: 'LeanSphericalCovering.covering29_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering29_lower
+
+/-- info: 'LeanSphericalCovering.covering30_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering30_lower
+
+/-- info: 'LeanSphericalCovering.covering19_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering19_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering20_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering20_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering21_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering21_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering22_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering22_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering23_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering23_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering24_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering24_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering25_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering25_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering26_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering26_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering27_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering27_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering28_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering28_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering29_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering29_lower_matches_external
+
+/-- info: 'LeanSphericalCovering.covering30_lower_matches_external' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanSphericalCovering.covering30_lower_matches_external

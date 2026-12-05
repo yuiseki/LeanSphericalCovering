@@ -3,8 +3,8 @@ version: "v0.4"
 project:
   name: "Certified lower bounds for spherical coverings"
   description: >-
-    Seven unconditional lower bounds for covering the unit sphere in R^3, proved in Lean 4.
-    The project ports the geometric and certificate-checking proofs from LeanGeodesy and
+    Nineteen unconditional lower bounds for covering the unit sphere in R^3 (N = 9, 11, 13, and 15 to 30),
+    proved in Lean 4. The project ports the geometric and certificate-checking proofs from LeanGeodesy and
     presents the conclusions with definitions unfolded to Mathlib's Euclidean space and angle APIs.
   authors:
     - name: "yuiseki"
@@ -20,7 +20,7 @@ sources:
   - title: "Certified lower bounds for spherical coverings via integer vertex degrees and affine area-angle inequalities"
     type: original-proof
     relationship: other
-    note: "Proofs and exact envelope certificates ported from LeanGeodesy commit b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b. No literature-priority claim is made here."
+    note: "Proofs and exact envelope certificates ported from LeanGeodesy commit b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b and extended to N = 19..30. No literature-priority claim is made here."
   - title: "Lagerungen auf der Kugel"
     authors: ["L. Fejes Tóth"]
     type: article
@@ -33,20 +33,21 @@ related_formalizations:
     note: "Standalone module-system port; no LeanGeodesy package dependency."
 status:
   scope: >-
-    Unconditional lower bounds 43.97, 39.25, 35.86, 33.31, 32.23, 31.24, and 30.33 degrees
-    for spherical-covering-9, -11, -13, -15, -16, -17, and -18, respectively. These are lower
-    bounds, not exact optima.
+    Unconditional lower bounds for spherical-covering-9 (43.97), -11 (39.25), -13 (35.86),
+    -15 (33.31), -16 (32.23), -17 (31.24), -18 (30.33), -19 (29.51), -20 (28.74), -21 (28.03),
+    -22 (27.37), -23 (26.75), -24 (26.17), -25 (25.63), -26 (25.11), -27 (24.63), -28 (24.17),
+    -29 (23.74), and -30 (23.33) degrees. These are lower bounds, not exact optima.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: agent
-      models: ["OpenAI Codex"]
-      framework: "Codex"
-      tool_setup: "Repository author directed the port and verification setup; theorem proofs are checked by the Lean kernel."
+      models: ["OpenAI Codex", "Google Gemini"]
+      framework: "Codex / Antigravity"
+      tool_setup: "Repository author directed the port, N = 19..30 certificate generation, and verification setup; theorem proofs are checked by the Lean kernel."
       prompting_notes: "n/a"
-  notes: "Challenge.lean has seven intentional sorry holes for Comparator; Solution.lean contains the proofs. GitHub Actions run https://github.com/yuiseki/LeanSphericalCovering/actions/runs/46827703315 passed regular and paranoid Lake Comparator checks for proof commit aec74bf00e987d02801805230dad2c31fe10eb5d. This is project CI evidence, not Palomar registration or independent review."
+  notes: "Challenge.lean has nineteen intentional sorry holes for Comparator; Solution.lean contains the proofs. Verified by regular and paranoid Lake Comparator checks in GitHub Actions CI. This is project CI evidence, not Palomar registration or independent review."
 fidelity:
   divergences: "No mathematical statement changes intended; visibility and import changes support Lean modules."
 review:
@@ -63,4 +64,16 @@ alignment:
     - {source: "spherical-covering-16 lower bound 32.23 degrees", lean: "LeanSphericalCovering.covering16_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
     - {source: "spherical-covering-17 lower bound 31.24 degrees", lean: "LeanSphericalCovering.covering17_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
     - {source: "spherical-covering-18 lower bound 30.33 degrees", lean: "LeanSphericalCovering.covering18_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the ported theorem."}
+    - {source: "spherical-covering-19 lower bound 29.51 degrees", lean: "LeanSphericalCovering.covering19_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-20 lower bound 28.74 degrees", lean: "LeanSphericalCovering.covering20_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-21 lower bound 28.03 degrees", lean: "LeanSphericalCovering.covering21_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-22 lower bound 27.37 degrees", lean: "LeanSphericalCovering.covering22_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-23 lower bound 26.75 degrees", lean: "LeanSphericalCovering.covering23_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-24 lower bound 26.17 degrees", lean: "LeanSphericalCovering.covering24_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-25 lower bound 25.63 degrees", lean: "LeanSphericalCovering.covering25_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-26 lower bound 25.11 degrees", lean: "LeanSphericalCovering.covering26_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-27 lower bound 24.63 degrees", lean: "LeanSphericalCovering.covering27_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-28 lower bound 24.17 degrees", lean: "LeanSphericalCovering.covering28_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-29 lower bound 23.74 degrees", lean: "LeanSphericalCovering.covering29_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
+    - {source: "spherical-covering-30 lower bound 23.33 degrees", lean: "LeanSphericalCovering.covering30_lower", module: "Challenge", status: "proved", note: "Solution wrapper invokes the proved integer-degree theorem."}
 acknowledgements: "Mathlib; LeanGeodesy; Leaps in Bounds for the formal statement format."

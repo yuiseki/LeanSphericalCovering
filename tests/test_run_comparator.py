@@ -18,7 +18,7 @@ class ComparatorRunnerTests(unittest.TestCase):
             set(config),
             {"challenge_module", "solution_module", "theorem_names", "definition_names", "permitted_axioms"},
         )
-        self.assertEqual(len(config["theorem_names"]), 7)
+        self.assertEqual(len(config["theorem_names"]), 19)
 
     def test_regular_mode_invokes_builtin_lake_comparator(self):
         with patch.object(RUNNER.subprocess, "run") as run:
