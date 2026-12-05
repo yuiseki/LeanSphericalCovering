@@ -47,7 +47,7 @@ automation:
       framework: "Codex / Antigravity"
       tool_setup: "Repository author directed the port, N = 19..30 certificate generation, and verification setup; theorem proofs are checked by the Lean kernel."
       prompting_notes: "n/a"
-  notes: "Challenge.lean has nineteen intentional sorry holes for Comparator; Solution.lean contains the proofs. Verified by regular and paranoid Lake Comparator checks in GitHub Actions CI. This is project CI evidence, not Palomar registration or independent review."
+  notes: "Challenge.lean has nineteen intentional sorry holes for Comparator; Solution.lean contains the proofs. The initial seven theorems (N = 9, 11, 13, 15..18) are registered as PALOMAR-2026-12-03-000016; the twelve new theorems (N = 19..30) are verified by regular and paranoid Lake Comparator checks in GitHub Actions CI (run 47581307475) and prepared for additional Palomar registration."
 fidelity:
   divergences: "No mathematical statement changes intended; visibility and import changes support Lean modules."
 review:
