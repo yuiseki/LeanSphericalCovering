@@ -23,12 +23,13 @@ sources:
     type: "software"
     location: "LeanGeodesy/Spherical/ (commit b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b)"
     relationship: "adapts"
-    note: "Initial seven proofs and exact envelope certificates (N = 9, 11, 13, 15..18) ported to a standalone Lean module-system repository; previously registered as PALOMAR-2026-12-03-000016."
-  - title: "Extension of certified spherical covering lower bounds to N = 19..30 via integer vertex degrees and affine area-angle inequalities"
-    authors: ["yuiseki"]
-    type: "original-proof"
-    relationship: "other"
-    note: "Twelve new unconditional lower bounds (N = 19..30) first presented by this formalization, obtained by extending the ported integer-degree and envelope-certificate method. No literature-priority claim is made."
+    note: >-
+      Initial seven proofs and exact envelope certificates (N = 9, 11, 13, 15..18) were ported from
+      LeanGeodesy commit b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b to this standalone Lean module-system
+      repository (previously registered as PALOMAR-2026-12-03-000016 at source.commit
+      c8d40e3e78c140c05797cd34ba5dbb7c2ae7bfd9). The twelve additional unconditional lower bounds
+      (N = 19..30) are an original extension developed in this repository using the same integer-degree
+      and affine area-angle envelope-certificate method; no literature-priority claim is made.
   - title: "Egy gömbfelület befedése egybevágó gömbsüvegekkel"
     authors: ["L. Fejes Tóth"]
     id: "https://real-j.mtak.hu/7300/"
