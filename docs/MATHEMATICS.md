@@ -2,16 +2,20 @@
 
 ## Problem
 
-For `N` centers on the unit sphere, the covering radius is the maximum, over all sphere points, of the distance to the nearest center. A lower bound says every configuration has radius at least a specified angle. The seven theorems in `Challenge.lean` state this directly through unit vectors and Mathlib's angle, with the degree threshold represented by a rational radical list.
+For $N$ centers on the unit sphere $S^2 \subset \mathbb{R}^3$, the covering radius is the maximum, over all points on $S^2$, of the geodesic distance (angle) to the nearest center. A lower bound asserts that every configuration of $N$ centers has covering radius at least a specified angle.
+
+The **19 theorems** in `Challenge.lean` (`N = 9, 11, 13`, and `15` to `30`) state this directly through unit vectors in `EuclideanSpace ℝ (Fin 3)` and Mathlib's `InnerProductGeometry.angle`, with each angle threshold written as an exact rational number of degrees (`num / 100`, converted to radians via `b * Real.pi / 180`).
 
 ## Geometric reduction and contradiction
 
 The formal development starts from spherical measure and the exact cap area, lune area, and Girard triangle-area theorems. A covering configuration is reduced, after a controlled general-position perturbation, to a spherical triangulation induced by convex-hull facets. The facet triangles cover the sphere up to their measure-zero boundaries. Their areas sum to `4π`, while Girard's theorem relates each area to its three interior angles.
 
-At each vertex, incident angles sum to `2π`; Euler-type counting fixes the total combinatorial degree. The envelope-certificate checker verifies exact rational enclosures for the area-angle inequalities used in the contradiction. Integer vertex degrees are retained rather than relaxed to real-valued averages. If a covering radius were below the certified threshold, summing the certified local inequalities would contradict the total spherical area.
+At each vertex, incident angles sum to `2π`; Euler-type counting fixes the total combinatorial degree. The envelope-certificate checker verifies exact rational enclosures for the affine area-angle inequalities used in the contradiction. Integer vertex degrees are retained rather than relaxed to real-valued averages. If a covering radius were below the certified `arccos` threshold (in radians), summing the certified local inequalities would contradict the total spherical area. A separate certified Taylor bound then converts each library `arccos` threshold (in radians) into the exact rational degree lower bound exposed in `Challenge.lean`.
 
-The precise theorem interfaces and proof objects are in `LeanGeodesy/Spherical/` modules listed in `docs/PROVENANCE.md`. The generator is not trusted: certificates are checked by Lean proofs and kernel computation. Floating-point search or generation is not part of the theorem proof.
+The precise theorem interfaces and proof objects live in the `LeanGeodesy/Spherical/` modules listed in `docs/PROVENANCE.md` (including the ported modules for `N = 9, 11, 13, 15..18` and the extended batch modules `CoveringCertBatch19and25.lean`, `CoveringCertBatch20to24.lean`, and `CoveringCertBatch26to30.lean` for `N = 19..30`). The Python certificate generators in `scripts/research/` are not trusted: certificates are checked by Lean proofs and kernel computation.
 
-## Scope
+## Scope and historical record
 
-The seven conclusions are unconditional lower bounds for N = 9, 11, 13, 15, 16, 17, and 18. They are not exact-optimality claims. The classical Fejes Tóth theorem and exact optima at selected N are also retained in the library, but are distinct results. See `formalization.yaml` for the machine-readable scope.
+- **Current 19-theorem scope**: unconditional covering lower bounds for `N = 9, 11, 13`, and `15` to `30`. None of these 19 theorems is a claim of exact optimality or literature priority.
+- **Historical 7-theorem baseline**: the initial standalone port covered the 7 cases `N = 9, 11, 13, 15, 16, 17, 18` (ported from `LeanGeodesy` commit `b5d26aa162a2200d738eef50b4bacd0ff8a8ff7b` and registered as `PALOMAR-2026-12-03-000016` at commit `aec74bf00e987d02801805230dad2c31fe10eb5d`). The additional 12 cases (`N = 19..30`) extend the same formal method within this repository and are prepared for Palomar resubmission.
+- The classical Fejes Tóth general lower bound and exact optima at selected small `N` are also retained in the internal library as distinct results. See `formalization.yaml` for the machine-readable scope.

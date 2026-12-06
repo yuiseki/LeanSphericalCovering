@@ -1,25 +1,13 @@
 # Leaps in Bounds submission preparation
 
-Status: **drafts only; not submitted or attested**. The seven `lean.url` values are pinned to the immutable public proof commit [`aec74bf00e987d02801805230dad2c31fe10eb5d`](https://github.com/yuiseki/LeanSphericalCovering/commit/aec74bf00e987d02801805230dad2c31fe10eb5d), whose full GitHub Actions run passed both Lake Comparator modes.
+Status: **drafts only; not submitted to Leaps in Bounds**.
 
-Seven drafts are under `certificates/leaps-in-bounds/`. Each points at a Challenge theorem and an exact rational radical lower bound. Before submission, check the current certificate schema and target values, validate all entries with the official checker, and obtain any required independent attestation. Never label the drafts Verified or Attested based only on project CI.
+## External statement correspondence (all 19 theorems)
 
-## Pinned verification evidence
+`LeanSphericalCovering/ExternalStatementMatch.lean` verifies definitional equivalence (`Iff.rfl`) for all **19** theorems (`N = 9, 11, 13`, and `15` to `30`) against a source snapshot of `formal/LeapsInBounds/Statements/SphericalCovering.lean` and `formal/LeapsInBounds/Statements/Radical.lean` from [`daniel-munro/leaps-in-bounds`](https://github.com/daniel-munro/leaps-in-bounds/tree/8fbae472d77af02336086ca81633a93d7463b696) (commit `8fbae472d77af02336086ca81633a93d7463b696`). The external Leaps repository uses a newer Lean/Mathlib version than this project (`v4.35.0`); the external project itself is not built here, so this is checked definitional correspondence against the pinned source text rather than an official Leaps verifier run.
 
-- Public repository: <https://github.com/yuiseki/LeanSphericalCovering>
-- Proof commit: `aec74bf00e987d02801805230dad2c31fe10eb5d`
-- Challenge source: <https://github.com/yuiseki/LeanSphericalCovering/blob/aec74bf00e987d02801805230dad2c31fe10eb5d/Challenge.lean>
-- Comparator configuration: `comparator.json`
-- Comparator declarations: `LeanSphericalCovering.covering9_lower`, `covering11_lower`, `covering13_lower`, `covering15_lower`, `covering16_lower`, `covering17_lower`, `covering18_lower`
-- Passing GitHub Actions run: <https://github.com/yuiseki/LeanSphericalCovering/actions/runs/46827703315> (regular and paranoid Comparator, build, axiom audit, hygiene, certificate regression and negative tests all passed)
-- Statement metadata: `formalization.yaml`
-- Mathematical account: `docs/MATHEMATICS.md`
-- Research provenance: `docs/PROVENANCE.md`
+## Historical 7-theorem drafts (`certificates/leaps-in-bounds/`)
 
-The successful CI run is evidence for this exact proof commit. A later documentation commit does not change the pinned Challenge statement. These are still drafts: no Leaps in Bounds certificate was submitted, checked by its official verifier, or attested.
+The seven draft YAML files currently under `certificates/leaps-in-bounds/` (`N = 9, 11, 13, 15, 16, 17, 18`) were prepared against the initial 7-theorem commit `aec74bf00e987d02801805230dad2c31fe10eb5d` (GitHub Actions run `46827703315`, later registered on Palomar as `PALOMAR-2026-12-03-000016`). Draft certificate files for `N = 19..30` will be prepared only after the 19-theorem Palomar registration is complete so they can reference the registered commit and Palomar entry ID.
 
-Suggested PR title: `Add certified lower bounds for spherical covering constants 9, 11, 13, 15, 16, 17, and 18`
-
-Suggested PR body: These certificates provide Lean statements for unconditional lower bounds at the listed sphere-covering constants. The exact Challenge statements and a passing Lake Comparator run are linked in the preparation materials. The claims are lower bounds, not exact optima. This is a formalization of results developed in LeanGeodesy; literature-priority claims are not asserted here. The drafts have not yet been checked by the official Leaps in Bounds verifier or attested.
-
-The seven `Iff.rfl` checks in `ExternalStatementMatch.lean` compile against a source snapshot of the relevant official definitions. The official Leaps project is pinned to a newer Lean/Mathlib version (v4.36.0) than this port (v4.35.0); the external project itself was not built here. Treat this as checked definitional correspondence against the fetched source text, not an official external verification.
+Before any Leaps in Bounds submission, check the current upstream certificate schema and target values, validate all entries with the official checker, and cite the relevant Palomar registration entry rather than labeling drafts Verified or Attested based only on project CI.
