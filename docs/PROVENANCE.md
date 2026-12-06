@@ -6,8 +6,9 @@
 - Lean toolchain: `leanprover/lean4:v4.35.0`.
 - Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679`, with transitive dependencies pinned in `lake-manifest.json`.
 - Initial standalone repository commit: `78dc25ac9f9585e45bf3160691c90416e93700a5`.
-- Initial 7-theorem registered commit: `aec74bf00e987d02801805230dad2c31fe10eb5d` (registered as `PALOMAR-2026-12-03-000016`).
-- 19-theorem frozen proof commit: `88ee37267da0c25aa68e46b648266cef1a1ff047` (GitHub Actions CI run `47581307475`).
+- Initial 7-theorem CI verification commit: `aec74bf00e987d02801805230dad2c31fe10eb5d` (GitHub Actions run `46827703315`).
+- Initial 7-theorem Palomar-registered `source.commit`: `c8d40e3e78c140c05797cd34ba5dbb7c2ae7bfd9` (registered as `PALOMAR-2026-12-03-000016`; merged as Palomar-attested certificates in Leaps in Bounds PR #222 on `2026-12-03`).
+- 19-theorem frozen proof commit: `88ee37267da0c25aa68e46b648266cef1a1ff047` (GitHub Actions CI run `47581307475`; additional 12 theorems `N = 19..30` not yet registered on Palomar or submitted to Leaps in Bounds).
 
 The initial port of 40 `LeanGeodesy` source modules added Lean `module` headers, made cross-module imports public, and adjusted declaration visibility (`private` declarations used across module boundaries were exported) where required by the module system, plus two explicit Mathlib imports for module-system dependency checking. No mathematical theorem statement or proof argument was intentionally changed during the port.
 
